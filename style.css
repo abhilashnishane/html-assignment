@@ -1,0 +1,415 @@
+/* --- CSS Resets and Variables --- */
+:root {
+    --color-orange: #f78e25;
+    --color-teal: #2ab7ca;
+    --color-teal-dark: #2399a9;
+    --color-grey-bg: #e6e6e6;
+    --color-text-dark: #444444;
+    --color-text-light: #ffffff;
+    --container-width: 1100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: #ffffff;
+}
+
+/* Utility Classes */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-teal {
+    background-color: var(--color-teal);
+}
+
+.btn-teal:hover {
+    background-color: var(--color-teal-dark);
+}
+
+
+/* --- Header Section --- */
+.main-header {
+    background-color: var(--color-orange);
+    color: var(--color-text-light);
+    padding: 15px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-circle {
+    width: 35px;
+    height: 35px;
+    background-color: transparent;
+    border: 7px solid white;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.main-nav ul {
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 40px;
+}
+
+.main-nav a {
+    color: var(--color-text-light);
+    font-size: 12px;
+}
+
+.main-nav a.active, .main-nav a:hover {
+    border-bottom: 2px solid var(--color-text-light);
+}
+
+/* Social Icons Placeholders */
+.icon-placeholder {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    margin-left: 5px;
+    font-size: 14px;
+}
+
+.breadcrumb {
+  background-color: var(--color-grey-bg);
+  font-size: 12px;
+  color: var(--color-orange);
+}
+
+.breadcrumb-con {
+  position: relative;
+}
+
+.header-pointer {
+    position: absolute;
+    bottom: -10px;
+    left: -10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--color-grey-bg);
+}
+
+
+/* --- Hero Carousel Section --- */
+.hero-carousel {
+    position: relative;
+    color: var(--color-text-light);
+    padding: 15px 0 40px 0;
+    overflow: hidden;
+}
+
+.carousel-track-container {
+    position: relative;
+    height: 100%;
+}
+
+.carousel-track {
+    position: relative;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    z-index: 1;
+}
+
+.carousel-slide.current-slide {
+    opacity: 1;
+    z-index: 2;
+    position: relative;
+}
+
+.slide-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-teal);
+    height: 360px;
+    padding-right: 40px;
+}
+
+.slide-text {
+    flex: 1;
+    padding-left: 50px;
+    padding-right: 70px;
+}
+
+.slide-text h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.slide-text p {
+    font-size: 14px;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.slide-text .btn-teal {
+    border: 2px solid white;
+    background: transparent;
+}
+
+.slide-text .btn-teal:hover {
+    background-color: white;
+    color: var(--color-teal);
+}
+
+.slide-image {
+    flex: 1;
+    display: flex;
+}
+
+.slide-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Carousel Controls (Arrows) */
+.hero-carousel-container {
+    position: relative;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+.carousel-btn {
+    position: absolute;
+    top: 180px;
+    transform: translateY(-50%);
+    background-color: var(--color-orange);
+    color: white;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 10;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prev-btn { left: -25px; }
+.next-btn { right: -25px }
+
+/* Carousel Indicators (Lines) */
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    height: 20px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    background-color: var(--color-grey-bg);
+}
+
+.carousel-indicator {
+    border: none;
+    width: 40px;
+    height: 5px;
+    background-color: rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.carousel-indicator.current-indicator {
+    background-color: var(--color-orange);
+}
+
+
+/* --- Features Section --- */
+.features-section {
+    background-color: var(--color-grey-bg);
+    padding: 60px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: #f2f2f2;
+    text-align: center;
+    padding: 0 0 30px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.feature-icon {
+    padding: 20px 0 0px 0;
+}
+
+.feature-card h2 {
+    color: var(--color-teal);
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #666;
+    padding: 0 25px;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.feature-card .btn {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 0;
+    width: 60%;
+    margin: 0 auto;
+    text-transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+}
+
+
+/* --- Footer Section --- */
+.main-footer {
+    margin-top: 50px;
+    background-color: var(--color-orange);
+    color: var(--color-text-light);
+    padding: 26px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-nav ul {
+    display: flex;
+    gap: 40px;
+}
+
+.footer-nav a {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.footer-nav a.active, .footer-nav a:hover {
+    border-bottom: 2px solid var(--color-text-light);
+}
+
+.footer-contact {
+    text-align: right;
+    font-size: 14px;
+}
+
+.sub-footer {
+    background-color: #dcdcdc;
+    color: #777;
+    padding: 20px 0;
+    font-size: 12px;
+}
+
+.sub-footer-content {
+    display: flex;
+    gap: 20px;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .slide-text h1 { font-size: 36px; }
+}
+
+@media (max-width: 768px) {
+    .header-content, .footer-content, .sub-footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .main-nav ul, .footer-nav ul {
+        margin-top: 20px;
+    }
+
+    .main-nav li { margin: 0 10px; }
+    .footer-contact { text-align: center; }
+    .slide-content { flex-direction: column; text-align: center; }
+    .slide-text { padding-right: 0; margin-bottom: 30px; }
+    .slide-image { justify-content: center; }
+    .header-pointer { display: none; }
+}
+
+@media (max-width: 600px) {
+     .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
